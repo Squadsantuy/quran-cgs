@@ -6,7 +6,7 @@
 // ditetapkan callback bertanda tangan CGS ke /api/cgs/webhook → halaman ini menanyakan status ke
 // server sendiri (/api/cgs/infaq/status)[span_2](start_span)[span_2](end_span)[span_3](start_span)[span_3](end_span).
 // Alur fallback Trakteer: bila /api/cgs/methods kosong/tidak tersedia, tombol Infaq membuka
-// `https://trakteer.id/coinmega/tip?quantity=N` (tab baru / Custom Tab), sedangkan pencatatan
+// `https://trakteer.id/coin_mega/tip` (tab baru / Custom Tab), sedangkan pencatatan
 // masuk ke D1 & Papan Kebaikan lewat /api/trakteer-webhook atau sinkronisasi Public API[span_4](start_span)[span_4](end_span)[span_5](start_span)[span_5](end_span).
 import { pageHeader, skeleton } from '../components/page-layout.js'
 import { icon } from '../components/icons.js'
@@ -21,12 +21,12 @@ import { Capacitor } from '@capacitor/core'
 
 export const MIN_AMOUNT = 1000
 export const MAX_AMOUNT = 10000000
-export const INFAQ_PRESETS = [10000, 25000, 50000, 100000]
+export const INFAQ_PRESETS = [5000, 10000, 25000, 50000]
 /** Upaya yang masih mungkin dibayar; di luar ini bentuk lama diabaikan. */
 const PENDING_TTL = 30 * 60 * 1000
 const PENDING_KEY = 'quranku:cgs-pending'
 
-const TRAKTEER_USERNAME = 'coinmega'
+const TRAKTEER_USERNAME = 'coin_mega'
 const TRAKTEER_UNIT_PRICE = 1000
 const trakteerUrl = (amount) => {
   const qty = Math.max(1, Math.round(Number(amount || TRAKTEER_UNIT_PRICE) / TRAKTEER_UNIT_PRICE))
