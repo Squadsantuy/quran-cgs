@@ -47,7 +47,6 @@ binding = "ASSETS"
 [vars]
 INFAQ_USERNAME = "lanteraku"
 INFAQ_UNIT_PRICE = "1000"
-CGS_DONATION_INGEST = "on"
 
 # Tiap menit: push pengingat adzan yang jatuh tempo; tiap 15 menit: sinkronisasi riwayat infaq lama (Trakteer,
 # otomatis berhenti bila CGS_APP_API_KEY terpasang).
