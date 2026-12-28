@@ -27,7 +27,7 @@
     return
   }
   var paket = 'id.cgs.quranku'
-  var play = 'https://play.google.com/store/apps/details?id=' + paket
+  var play = 'https://play.google.com/store/apps/details?id=' + 
   var intent =
     'intent://' +
     halaman.replace(/^https?:\/\//, '') +
