@@ -27,7 +27,7 @@ body:
     id: version
     attributes:
       label: Versi aplikasi
-      placeholder: Contoh: 1.4.2 (build 2026-12-11)
+      placeholder: Contoh: 1.4.2 (build 2026-12-11).
     validations:
       required: true
 
