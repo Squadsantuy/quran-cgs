@@ -57,4 +57,4 @@ crons = ["* * * * *"]
 [[d1_databases]]
 binding = "DB"
 database_name = "quran"
-database_id = "ff7eac46-cb79-409d-9edd-a743f299b50e"
+database_id = "ba3e46d8-6b11-47da-b48d-a1ee7e9aecc9"
