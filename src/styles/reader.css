@@ -1,0 +1,1483 @@
+/* ===== QURANKU READING MODE ===== */
+.reader {
+  /* A softly white reading paper in light mode; dark/custom themes still flow through semantic surfaces. */
+  --rd-bg: var(--surface);
+  --rd-text: var(--text);
+  --rd-accent: var(--accent-ink, var(--accent));
+  --rd-muted: var(--muted);
+  --rd-line: var(--border);
+  --rd-bar: color-mix(in srgb, var(--surface) 94%, transparent);
+  --rd-font: 32px;
+  --rd-lh: 2.1;
+  --rd-gap: 18px;
+  --rd-width: 760px;
+  --rd-margin: 20px;
+  --rd-tr: 18px;
+  --rd-frame: color-mix(in srgb, var(--rd-accent) 44%, #c98980);
+  /* Gradasi kaligrafi basmalah: tepi lebih tua, tengah berkilau, inti mengikuti aksen bacaan. */
+  --bsm-gold-edge: color-mix(in srgb, var(--rd-accent) 68%, #7d5f16);
+  --bsm-gold-mid: color-mix(in srgb, var(--rd-accent) 32%, #f7e8bd);
+  --bsm-gold-core: var(--rd-accent);
+  --rd-frame-line: color-mix(in srgb, var(--rd-frame) 56%, var(--rd-line));
+  --rd-frame-wash: color-mix(in srgb, var(--rd-frame) 6%, var(--rd-bg));
+  --page-rosette: polygon(50% 0%, 62% 12%, 82% 8%, 88% 28%, 100% 50%, 88% 72%, 82% 92%, 62% 88%, 50% 100%, 38% 88%, 18% 92%, 12% 72%, 0% 50%, 12% 28%, 18% 8%, 38% 12%);
+  --juz-shield: polygon(50% 0%, 88% 10%, 96% 19%, 92% 70%, 50% 100%, 8% 70%, 4% 19%, 12% 10%);
+  --bar-h: 54px;
+  background: var(--rd-bg);
+  color: var(--rd-text);
+  min-height: 100dvh;
+  transition: background 0.25s, color 0.25s;
+}
+.reader[data-preset='theme'] {
+  --rd-bg: var(--surface);
+  --rd-text: var(--text);
+  --rd-accent: var(--accent-ink, var(--accent));
+  --rd-muted: var(--muted);
+  --rd-line: var(--border);
+  --rd-bar: color-mix(in srgb, var(--surface) 94%, transparent);
+}
+.reader[data-preset='ivory'] {
+  --rd-bg: #faf6ea;
+  --rd-text: #1f2a24;
+  --rd-accent: #816721;
+  --rd-muted: #5b695f;
+  --rd-line: rgba(31, 42, 36, 0.1);
+  --rd-bar: rgba(250, 246, 234, 0.94);
+}
+.reader[data-preset='classic'] {
+  --rd-bg: #f1e4bf;
+  --rd-text: #241c0c;
+  --rd-accent: #8a5a12;
+  --rd-muted: #6b5c3a;
+  --rd-line: rgba(90, 60, 10, 0.18);
+  --rd-bar: rgba(241, 228, 191, 0.95);
+}
+.reader[data-preset='dark'] {
+  --bsm-gold-edge: color-mix(in srgb, var(--rd-accent) 58%, #f7e8bd);
+  --bsm-gold-mid: #fdf2d2;
+  --bsm-gold-core: #eacd8f;
+  --rd-bg: #0c1a14;
+  --rd-text: #ece6d3;
+  --rd-accent: #c2a565;
+  --rd-muted: #93a199;
+  --rd-line: rgba(236, 230, 211, 0.12);
+  --rd-bar: rgba(12, 26, 20, 0.94);
+}
+.reader[data-preset='night'] {
+  --bsm-gold-edge: color-mix(in srgb, var(--rd-accent) 55%, #fdeec9);
+  --bsm-gold-mid: #fdf2d2;
+  --bsm-gold-core: #ecd096;
+  --rd-bg: #111111;
+  --rd-text: #a9a495;
+  --rd-accent: #a08750;
+  --rd-muted: #8b8577;
+  --rd-line: rgba(169, 164, 149, 0.12);
+  --rd-bar: rgba(17, 17, 17, 0.95);
+}
+
+.rd-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  background: var(--rd-bar);
+  backdrop-filter: blur(12px);
+  color: var(--rd-text);
+  transition: transform 0.25s ease, opacity 0.25s;
+}
+.rd-bar .icon-btn {
+  color: var(--rd-text);
+}
+.rd-top {
+  top: 0;
+  min-height: calc(var(--bar-h) + var(--safe-t));
+  padding: var(--safe-t) 6px 0;
+  border-bottom: 1px solid var(--rd-line);
+  gap: 0;
+}
+.rd-title {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: start;
+  line-height: 1.25;
+  padding: 4px 6px;
+  border-radius: 10px;
+  color: inherit;
+}
+.rd-title strong {
+  font-size: 1rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+.rd-title small {
+  font-size: 0.74rem;
+  color: var(--rd-muted);
+  white-space: nowrap;
+}
+.rd-play {
+  background: var(--rd-accent);
+  color: var(--rd-bg) !important;
+  width: 46px;
+  height: 46px;
+}
+.rd-play .icon {
+  fill: currentColor;
+}
+.rd-wrap {
+  max-width: calc(var(--rd-width) + 2 * var(--rd-margin));
+  margin: 0 auto;
+  padding: calc(var(--bar-h) + var(--safe-t) + 16px) var(--rd-margin) calc(96px + var(--safe-b));
+}
+
+/* Kepala surah bergaya mushaf */
+.surah-frame {
+  text-align: center;
+  padding: 18px 16px 16px;
+  border: 1.5px solid var(--rd-accent);
+  border-radius: 14px;
+  outline: 1px solid var(--rd-accent);
+  outline-offset: 4px;
+  margin: 6px 5px 0;
+  background: var(--ornament), color-mix(in srgb, var(--rd-accent) 7%, transparent);
+}
+.surah-frame-ar {
+  font-size: 2.1rem;
+  line-height: 2;
+  color: var(--rd-text);
+}
+.surah-frame h1 {
+  font-size: 1.15rem;
+  letter-spacing: 0.01em;
+}
+.surah-frame-sub {
+  font-size: 0.8rem;
+  color: var(--rd-muted);
+  margin-top: 2px;
+}
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 18px;
+}
+.reader .btn {
+  background: transparent;
+  border-color: var(--rd-line);
+  color: var(--rd-text);
+}
+.reader .btn-primary {
+  background: var(--rd-accent);
+  border-color: var(--rd-accent);
+  color: var(--rd-bg);
+}
+.source-note {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  font-size: 0.8rem;
+  color: var(--rd-muted);
+  margin-top: 12px;
+  border: 1px dashed var(--rd-line);
+  border-radius: 12px;
+  padding: 8px 10px;
+}
+.source-note .icon {
+  width: 16px;
+  height: 16px;
+  margin-top: 2px;
+}
+.basmalah {
+  text-align: center;
+  font-size: calc(var(--rd-font) * 1.02);
+  line-height: 2.6;
+  margin: 18px 0 4px;
+  color: var(--rd-text);
+}
+/* Kaligrafi basmalah: satu baris, gradasi emas yang ikut tema bacaan.
+   Ukuran huruf dihitung dari lebar bingkai (container query `cqw`) sehingga baris tidak pernah
+   pecah dan tidak meluber, bahkan pada layar 320 px. */
+.basmalah-line {
+  /* inline-block: gradasi menempel pada huruf, bukan selebar bingkai. */
+  display: inline-block;
+  white-space: nowrap;
+  max-width: 100%;
+  font-family: var(--font-ar);
+  font-kerning: normal;
+  font-feature-settings: 'liga', 'calt', 'mark', 'mkmk';
+  /* Cadangan untuk peramban tanpa container query. */
+  font-size: 1.5rem;
+  font-size: min(2.05rem, 8.2cqw);
+  /* Amiri Quran punya asenden 1,81 em (ruang harakat); beri ruang agar tanda atas tidak menempel tepi. */
+  line-height: 2.05;
+  padding-block: 0.02em;
+  letter-spacing: 0;
+  color: var(--bsm-gold-core, var(--rd-accent));
+  text-align: center;
+}
+/* Gradasi emas: tepi lebih tua, tengah berkilau. Hanya bila peramban mendukung teks bergradasi;
+   tanpa dukungan, warnanya tetap `--bsm-gold-core` (tetap terbaca). */
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .basmalah-line {
+    background-image: linear-gradient(
+      100deg,
+      var(--bsm-gold-edge, #b8923a),
+      var(--bsm-gold-mid, #f5e3b5) 42%,
+      var(--bsm-gold-core, #c9a961) 72%,
+      var(--bsm-gold-edge, #b8923a)
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+}
+/* Gradasi emas kaligrafi. Diatur di CSS karena `var()` tidak berlaku pada atribut presentasi SVG.
+   Token --bsm-gold-* mengikuti palet bacaan, jadi warnanya tetap elok di tema terang, sepia,
+   dan malam (lihat preset dark/night di atas). */
+.basmalah-svg .bsm-stop-1 {
+  stop-color: var(--bsm-gold-edge, #b8923a);
+}
+.basmalah-svg .bsm-stop-2 {
+  stop-color: var(--bsm-gold-mid, #f5e3b5);
+}
+.basmalah-svg .bsm-stop-3 {
+  stop-color: var(--bsm-gold-core, #c9a961);
+}
+.basmalah-svg .bsm-stop-4 {
+  stop-color: var(--bsm-gold-edge, #b8923a);
+}
+
+/* --- Mushaf Continuous Mode --- */
+.mushaf {
+  margin-top: 10px;
+}
+.mushaf-flow {
+  font-family: var(--font-ar);
+  font-size: var(--rd-font);
+  line-height: var(--rd-lh);
+  /* Rata tengah seperti quran.com: jarak antarkata selalu alami (rata kiri-kanan membuat spasi melebar di layar sempit). */
+  text-align: center;
+  word-spacing: normal;
+  font-kerning: normal;
+  font-feature-settings: 'liga', 'calt', 'kern', 'mark', 'mkmk';
+  /* ruang agar harakat baris pertama/terakhir tidak terpotong */
+  padding-block: 0.35em;
+  overflow-wrap: break-word;
+}
+.mushaf-flow .ayah {
+  border-radius: 8px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  transition: background 0.2s;
+  outline-offset: 0;
+}
+/* Hanya nomor ayat yang bisa disentuh (membuka terjemahan & aksi); teks ayat bebas dari gangguan. */
+.mushaf-flow .ayah-num,
+.mushaf-pages .ayah-num {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  border-radius: 0.4em;
+  transition: background 0.15s;
+}
+.mushaf-flow .ayah-num:active,
+.mushaf-pages .ayah-num:active {
+  background: color-mix(in srgb, var(--rd-accent) 26%, transparent);
+}
+.ayah.playing {
+  background: color-mix(in srgb, var(--rd-accent) 20%, transparent) !important;
+}
+.ayah.flash {
+  animation: flash 1.8s ease;
+}
+@keyframes flash {
+  0%, 60% {
+    background: color-mix(in srgb, var(--rd-accent) 28%, transparent);
+  }
+}
+.reader .ayah-num {
+  color: var(--rd-accent);
+  font-size: 0.82em;
+  margin-inline: 0.04em;
+  user-select: none;
+}
+.ayah.is-bookmarked .ayah-num {
+  background: color-mix(in srgb, var(--rd-accent) 24%, transparent);
+  border-radius: 0.4em;
+  box-shadow: 0 0 0 0.12em color-mix(in srgb, var(--rd-accent) 24%, transparent);
+}
+.ayah.has-note .ayah-num {
+  text-decoration: underline dotted;
+  text-underline-offset: 0.35em;
+}
+/* Angka Latin (opsional): tetap memakai ornamen lingkaran */
+:root[data-numerals='latin'] .ayah-num {
+  font-family: var(--font-ui);
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.9em;
+  height: 1.9em;
+  padding: 0 0.3em;
+  border: 1.5px solid currentColor;
+  border-radius: 99px;
+  font-size: 0.42em;
+  font-weight: 700;
+  vertical-align: middle;
+  line-height: 1;
+  direction: ltr;
+}
+:root[data-numerals='latin'] .tafsir-item .ayah-num,
+:root[data-numerals='latin'] .ayah-block .ayah-num,
+:root[data-numerals='latin'] .doa-body .ayah-num {
+  font-size: 0.8rem;
+}
+
+/* Halaman mendapat medali roset, sedikit lebih besar agar nomor mudah ditemukan. */
+.reader .mpage-no::before,
+.reader .mpage-no::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  clip-path: var(--page-rosette);
+  pointer-events: none;
+}
+.reader .mpage-no::before {
+  background: linear-gradient(145deg, color-mix(in srgb, var(--rd-accent) 62%, #fff), var(--rd-accent));
+}
+.reader .mpage-no::after {
+  inset: 2px;
+  background: color-mix(in srgb, var(--rd-bg) 94%, var(--rd-accent));
+}
+.sajda {
+  color: var(--rd-accent, var(--accent));
+  font-size: 0.8em;
+  margin-inline-start: 0.2em;
+}
+.page-sep {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: var(--rd-gap) 0;
+  font-family: var(--font-ar);
+  font-size: 15px;
+  line-height: 1.8;
+  color: var(--rd-muted);
+  user-select: none;
+  text-align-last: auto;
+}
+.page-sep::before,
+.page-sep::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--rd-line);
+}
+
+/* --- Ayah Focus Mode --- */
+.ayah-block {
+  padding: var(--rd-gap) 4px;
+  border-bottom: 1px solid var(--rd-line);
+  border-radius: 10px;
+  transition: background 0.2s;
+}
+.ayah-tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.ayah-ref {
+  display: inline-flex;
+  align-items: center;
+  font-size: 1.5rem;
+  line-height: 1.6;
+}
+.ayah-btns {
+  display: flex;
+}
+.ayah-btns .icon-btn {
+  color: var(--rd-muted);
+}
+.ayah-block .bm-btn[aria-pressed='true'] {
+  color: var(--rd-accent);
+}
+.ayah-block .ayah-ar {
+  font-size: var(--rd-font);
+  line-height: var(--rd-lh);
+  margin: 4px 0 8px;
+  font-feature-settings: 'liga', 'calt', 'kern', 'mark', 'mkmk';
+}
+.ayah-block .ayah-latin {
+  font-size: calc(var(--rd-tr) * 0.94);
+  color: var(--rd-accent);
+  line-height: 1.6;
+}
+.ayah-block .ayah-id {
+  font-size: var(--rd-tr);
+  line-height: 1.75;
+  margin-bottom: 0;
+  color: var(--rd-text);
+}
+.hide-translation .ayah-block .ayah-id,
+.hide-latin .ayah-block .ayah-latin {
+  display: none;
+}
+.surah-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 28px;
+  flex-wrap: wrap;
+}
+.edition-note {
+  margin-top: 20px;
+  font-size: 0.72rem;
+  color: var(--rd-muted, var(--muted));
+  text-align: center;
+  line-height: 1.6;
+}
+.reader .state {
+  color: var(--rd-muted);
+}
+.reader .state h2,
+.reader .state h3 {
+  color: var(--rd-text);
+}
+
+/* --- Mode imersif (layar penuh) --- */
+body.route-reader {
+  background: var(--bg);
+}
+body.route-reader .mini-player {
+  display: none;
+}
+/* Di layar ponsel, halaman baca tampil bersih tanpa navigasi bawah (kembali lewat tombol ← di atas). */
+@media (max-width: 959.98px) {
+  body.route-reader {
+    --nav-h: 0px;
+  }
+  body.route-reader .navbar {
+    display: none;
+  }
+}
+body.reading-mode .navbar,
+body.reading-mode .offline-banner {
+  display: none;
+}
+body.reading-mode .hero-actions,
+body.reading-mode .source-note {
+  display: none;
+}
+body.reading-mode .rd-wrap {
+  padding-bottom: calc(84px + var(--safe-b));
+}
+body.reading-mode #toast {
+  bottom: calc(var(--bar-h) + var(--safe-b) + 20px);
+}
+
+/* ===== Tab mode baca + garis kemajuan ===== */
+.rd-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  pointer-events: none;
+}
+.rd-progress i {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--rd-accent);
+  border-radius: 0 2px 2px 0;
+  transition: width 0.3s ease;
+}
+.rd-tabs {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  margin: 0 auto 14px;
+  max-width: 440px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--rd-text) 7%, transparent);
+}
+.rd-tabs button {
+  flex: 1;
+  min-height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--rd-muted);
+  transition: background 0.2s, color 0.2s;
+}
+.rd-tabs button .icon {
+  width: 16px;
+  height: 16px;
+}
+.rd-tabs button.on {
+  background: var(--rd-bg);
+  color: var(--rd-accent);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.14);
+}
+body.reading-mode .rd-tabs {
+  display: none;
+}
+.ayah-btns .icon-btn:hover {
+  color: var(--rd-accent);
+}
+
+/* ===== Mode Halaman: satu halaman mushaf per lembar, digeser ke samping ===== */
+body.reader-paged {
+  --nav-h: 0px;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+body.reader-paged .navbar { display: none; }
+.reader.mode-page {
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+}
+.reader.mode-page .rd-wrap {
+  height: 100%;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  max-width: none;
+  padding-inline: 0;
+  padding-top: calc(var(--bar-h) + var(--safe-t) + 10px);
+  padding-bottom: calc(72px + var(--safe-b));
+}
+body.reading-mode .reader.mode-page .rd-wrap {
+  padding-bottom: calc(72px + var(--safe-b));
+}
+@media (min-width: 960px) {
+  /* Desktop page mode uses the floating menu for actions, so the page can use the full reading height. */
+  .reader.mode-page .rd-top {
+    display: none;
+  }
+  .reader.mode-page .rd-wrap {
+    padding-top: calc(var(--safe-t) + 6px);
+    padding-bottom: calc(72px + var(--safe-b));
+  }
+  .reader.mode-page .mpage-title {
+    margin: 4px 7px;
+    padding: 2px 11px 3px;
+  }
+  .reader.mode-page .mpage-title span {
+    font-size: 1.25rem;
+    line-height: 1.3;
+  }
+  .reader.mode-page .mpage-title small {
+    font-size: 0.68rem;
+  }
+  .reader.mode-page .mpage-body .basmalah-cartouche {
+    margin: 4px auto;
+    padding-inline: 1em;
+    font-size: var(--rd-font);
+    line-height: 1.45;
+  }
+}
+.reader.mode-page .rd-tabs {
+  width: calc(100% - 2 * var(--rd-margin));
+  margin-bottom: 6px;
+  flex: none;
+}
+.reader.mode-page .surah-hero,
+.reader.mode-page .rd-wrap > .basmalah,
+.reader.mode-page .surah-nav,
+.reader.mode-page .edition-note {
+  display: none;
+}
+.mushaf-pages {
+  flex: 1;
+  min-height: 0;
+  margin-top: 0;
+  display: flex;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.mushaf-pages::-webkit-scrollbar {
+  display: none;
+}
+.mpage {
+  flex: 0 0 100%;
+  min-width: 0;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  display: flex;
+  flex-direction: column;
+  padding: 0 var(--rd-margin);
+  box-sizing: border-box;
+}
+.mpage-head,
+.mpage-foot {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: var(--rd-width);
+  margin: 0 auto;
+  font-family: var(--font-ui);
+  font-size: 0.74rem;
+  color: var(--rd-muted);
+  padding: 4px 2px;
+  user-select: none;
+}
+.mpage-head {
+  border-bottom: 1px solid var(--rd-line);
+}
+.mpage-foot {
+  border-top: 1px solid var(--rd-line);
+}
+.mpage-foot > * {
+  flex: 1;
+}
+.mpage-foot > :last-child {
+  text-align: end;
+}
+.mpage-no {
+  position: relative;
+  isolation: isolate;
+  display: inline-grid;
+  flex: 0 0 2.5em;
+  place-items: center;
+  width: 2.5em;
+  height: 2.5em;
+  box-sizing: border-box;
+  color: var(--rd-accent);
+  font-family: var(--font-ar);
+  font-size: 1.05rem;
+  line-height: 1;
+}
+.mpage-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  opacity: 0.8;
+}
+.mpage-foot > .mpage-hint:last-child {
+  justify-content: flex-end;
+}
+.mpage-hint .icon {
+  width: 13px;
+  height: 13px;
+}
+.mpage-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  width: 100%;
+  max-width: var(--rd-width);
+  margin: 0 auto;
+  padding: 0.3em 2px 0.6em;
+  box-sizing: border-box;
+  scrollbar-width: thin;
+}
+.mpage-text {
+  font-family: var(--font-ar);
+  font-size: var(--rd-font);
+  line-height: var(--rd-lh);
+  /* Rata tengah seperti quran.com: jarak antarkata selalu alami (rata kiri-kanan membuat spasi melebar di layar sempit). */
+  text-align: center;
+  word-spacing: normal;
+  font-feature-settings: 'liga', 'calt', 'kern', 'mark', 'mkmk';
+  overflow-wrap: break-word;
+}
+.mpage-text .ayah {
+  border-radius: 8px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  transition: background 0.2s;
+}
+.mpage-title {
+  text-align: center;
+  border: 1.5px solid var(--rd-accent);
+  outline: 1px solid var(--rd-accent);
+  outline-offset: 3px;
+  border-radius: 12px;
+  margin: 8px 5px 4px;
+  padding: 4px 10px 8px;
+  background: var(--ornament), color-mix(in srgb, var(--rd-accent) 7%, transparent);
+}
+.mpage-title span {
+  display: block;
+  font-family: var(--font-ar);
+  font-size: 1.7rem;
+  line-height: 1.9;
+}
+.mpage-title small {
+  display: block;
+  font-family: var(--font-ui);
+  font-size: 0.78rem;
+  color: var(--rd-muted);
+}
+.mpage-body .basmalah {
+  font-family: var(--font-ar);
+  margin: 6px 0 0;
+  line-height: 2.2;
+}
+.mpage-end {
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  font-family: var(--font-ui);
+}
+.mpage-end-in {
+  max-width: 420px;
+}
+.mpage-end-in .state-icon {
+  width: 44px;
+  height: 44px;
+  color: var(--rd-accent);
+}
+.mpage-end-in p {
+  font-family: var(--font-ar);
+  font-size: 1.6rem;
+  line-height: 2.2;
+  color: var(--rd-accent);
+}
+.mpage-end-in .btn-row {
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 10px;
+}
+body.route-reader #toast {
+  bottom: calc(var(--bar-h) + var(--nav-h) + var(--safe-b) + 16px);
+}
+.mpage-foot {
+  padding-bottom: 8px;
+}
+
+/* --- Teks ayat dapat dipilih (tekan lama), tanda/stabilo, dan menu pilihan --- */
+.reader .ayah-text {
+  -webkit-user-select: text;
+  user-select: text;
+  -webkit-touch-callout: default;
+}
+.reader ::selection {
+  background: color-mix(in srgb, var(--rd-accent) 38%, transparent);
+}
+mark.hl {
+  color: inherit;
+  background: color-mix(in srgb, #e9c046 46%, transparent);
+  border-radius: 0.18em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  cursor: pointer;
+}
+.reader[data-preset='dark'] mark.hl,
+.reader[data-preset='night'] mark.hl {
+  background: color-mix(in srgb, #e9c046 30%, transparent);
+}
+.sel-menu {
+  position: fixed;
+  z-index: 60;
+  display: flex;
+  gap: 2px;
+  padding: 5px;
+  border-radius: 16px;
+  background: #14261e;
+  color: #f4efe2;
+  border: 1px solid rgba(201, 169, 97, 0.45);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+  animation: sel-pop 0.16s ease;
+  -webkit-user-select: none;
+  user-select: none;
+  max-width: calc(100vw - 16px);
+}
+.sel-menu[hidden],
+.sel-menu.off {
+  display: none;
+}
+.sel-menu button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  min-width: 58px;
+  padding: 7px 8px 6px;
+  border: 0;
+  border-radius: 11px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 0.68rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.sel-menu button:active {
+  background: rgba(255, 255, 255, 0.14);
+}
+.sel-menu .icon {
+  width: 19px;
+  height: 19px;
+  color: #e3c98c;
+}
+@keyframes sel-pop {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.96);
+  }
+}
+
+/* --- Print-inspired surah openings and Bismillah cartouches --- */
+.surah-frame {
+  position: relative;
+  isolation: isolate;
+  padding: 23px 18px 19px;
+  border: 1px solid color-mix(in srgb, var(--rd-accent) 82%, transparent);
+  outline: 1px solid color-mix(in srgb, var(--rd-accent) 60%, transparent);
+  outline-offset: 4px;
+  border-radius: 18px;
+  background-image: var(--ornament), radial-gradient(ellipse at center, color-mix(in srgb, var(--rd-accent) 10%, transparent), transparent 72%);
+  box-shadow: inset 0 0 0 4px color-mix(in srgb, var(--rd-accent) 8%, transparent), inset 0 0 0 6px color-mix(in srgb, var(--rd-accent) 13%, transparent);
+}
+.surah-frame::before,
+.surah-frame::after {
+  position: absolute;
+  z-index: -1;
+  color: var(--rd-accent);
+  font-family: var(--font-ar);
+  font-size: 1.2rem;
+  line-height: 1;
+  opacity: 0.9;
+  content: '۞';
+}
+.surah-frame::before { top: 7px; inset-inline-start: 9px; }
+.surah-frame::after { top: 7px; inset-inline-end: 9px; }
+.surah-frame-ar {
+  font-size: 2.2rem;
+  line-height: 1.8;
+  text-shadow: 0 1px 0 color-mix(in srgb, var(--rd-bg) 55%, transparent);
+}
+.mpage-title {
+  position: relative;
+  border: 3px double color-mix(in srgb, var(--rd-accent) 76%, transparent);
+  outline: 0;
+  border-radius: 18px;
+  margin: 10px 7px 8px;
+  padding: 5px 13px 8px;
+  background-image: var(--ornament), radial-gradient(ellipse at center, color-mix(in srgb, var(--rd-accent) 12%, transparent), transparent 75%);
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--rd-accent) 8%, transparent);
+}
+.mpage-title::before,
+.mpage-title::after {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--rd-accent);
+  font-family: var(--font-ar);
+  font-size: 1.05rem;
+  content: '۞';
+}
+.mpage-title::before { inset-inline-start: 5px; }
+.mpage-title::after { inset-inline-end: 5px; }
+.mpage-title span { font-size: 1.6rem; line-height: 1.7; }
+.mpage-body .basmalah-cartouche,
+.rd-wrap > .basmalah-cartouche {
+  position: relative;
+  box-sizing: border-box;
+  /* Lebar pasti (bukan fit-content) sekaligus acuan container query untuk ukuran kaligrafi. */
+  width: min(100% - 22px, 470px);
+  container-type: inline-size;
+  margin: 10px auto 8px;
+  padding: 6px 12px 2px;
+  border: 1px solid color-mix(in srgb, var(--rd-accent) 72%, transparent);
+  border-radius: 999px;
+  outline: 1px solid color-mix(in srgb, var(--rd-accent) 38%, transparent);
+  outline-offset: 2px;
+  font-size: var(--rd-font);
+  line-height: 2.1;
+  color: var(--rd-accent);
+  background: linear-gradient(135deg, color-mix(in srgb, var(--rd-accent) 8%, var(--rd-bg)), color-mix(in srgb, var(--rd-bg) 96%, transparent));
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--rd-accent) 9%, transparent), 0 3px 12px color-mix(in srgb, var(--rd-accent) 9%, transparent);
+  /* Satu baris: kaligrafi tidak boleh terpecah, juga tidak boleh meluber. */
+  white-space: nowrap;
+  text-align: center;
+}
+.basmalah-cartouche::before,
+.basmalah-cartouche::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 0.52em;
+  height: 0.52em;
+  border: 1px solid color-mix(in srgb, var(--rd-accent) 86%, transparent);
+  background: var(--rd-bg);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--rd-accent) 10%, transparent);
+  transform: translateY(-50%) rotate(45deg);
+  pointer-events: none;
+}
+.basmalah-cartouche::before { inset-inline-start: 0.43em; }
+.basmalah-cartouche::after { inset-inline-end: 0.43em; }
+.mpage-body .basmalah-cartouche {
+  font-size: var(--rd-font);
+  line-height: 1.65;
+}
+
+/* One shared font size on every mushaf page; taller pages can be scrolled vertically. */
+.mpage-text {
+  width: 100%;
+  max-width: 100%;
+  margin-inline: auto;
+  box-sizing: border-box;
+  font-size: var(--rd-font);
+  line-height: 1.35;
+}
+.mpage-body {
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+.mpage-body::-webkit-scrollbar { display: none; }
+
+/* --- Unobtrusive expandable reader controls + persistent Juz jump --- */
+.reader-float {
+  position: fixed;
+  z-index: 42;
+  right: 16px;
+  bottom: calc(var(--nav-h, 0px) + var(--safe-b, 0px) + 16px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 9px;
+  font-family: var(--font-ui);
+}
+.reader[data-fab-side='left'] .reader-float {
+  right: auto;
+  left: 16px;
+  align-items: flex-start;
+}
+.reader-audio-float {
+  position: fixed;
+  z-index: 42;
+  left: 50%;
+  bottom: calc(12px + var(--safe-b, 0px));
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  max-width: calc(100vw - 20px);
+  color: var(--rd-text);
+  font-family: var(--font-ui);
+  transform: translateX(-50%);
+}
+.reader-audio-dock {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  flex: 0 0 auto;
+  width: clamp(164px, 54vw, 210px);
+  height: 52px;
+  padding: 4px 6px;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--rd-text) 13%, transparent);
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--rd-bg) 93%, transparent);
+  -webkit-backdrop-filter: blur(18px) saturate(1.3);
+  backdrop-filter: blur(18px) saturate(1.3);
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--rd-text) 18%, transparent);
+  white-space: nowrap;
+  transition: width 220ms ease, flex-basis 220ms ease, padding 220ms ease, opacity 180ms ease, transform 220ms ease, border-color 220ms ease;
+}
+.reader-audio-dock > button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 34px;
+  height: 40px;
+  border-radius: 12px;
+  color: var(--rd-text);
+  -webkit-tap-highlight-color: transparent;
+}
+.reader-audio-dock > button .icon {
+  width: 18px;
+  height: 18px;
+}
+.reader-audio-dock .reader-audio-play {
+  width: 40px;
+  height: 40px;
+  border-radius: 13px;
+}
+.reader-audio-current {
+  flex: 1 1 auto;
+  min-width: 24px;
+  overflow: hidden;
+  color: var(--rd-muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-align: center;
+  text-overflow: ellipsis;
+}
+.reader-audio-toggle {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid color-mix(in srgb, var(--rd-text) 13%, transparent);
+  border-radius: 50%;
+  color: var(--rd-accent);
+  background: color-mix(in srgb, var(--rd-bg) 94%, transparent);
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--rd-text) 18%, transparent);
+  -webkit-tap-highlight-color: transparent;
+}
+.reader-audio-toggle .icon {
+  width: 17px;
+  height: 17px;
+}
+.reader.audio-dock-hidden .reader-audio-dock {
+  width: 0;
+  flex-basis: 0;
+  padding-inline: 0;
+  border-color: transparent;
+  opacity: 0;
+  transform: translateX(-8px) scale(0.94);
+  visibility: hidden;
+  pointer-events: none;
+}
+.reader.audio-dock-hidden .reader-audio-toggle .icon {
+  transform: rotate(-90deg);
+}
+@media (max-width: 420px) {
+  .reader[data-fab-side='right'] .reader-audio-float {
+    left: 10px;
+    transform: none;
+  }
+  .reader[data-fab-side='left'] .reader-audio-float {
+    right: 10px;
+    left: auto;
+    transform: none;
+  }
+}
+.reader-fab-toggle,
+.reader-juz-fab {
+  color: var(--rd-bg);
+  background: color-mix(in srgb, var(--rd-accent) 91%, var(--rd-text));
+  border: 1px solid color-mix(in srgb, var(--rd-accent) 68%, var(--rd-text));
+  box-shadow: 0 5px 18px color-mix(in srgb, var(--rd-text) 24%, transparent);
+  -webkit-tap-highlight-color: transparent;
+}
+.reader-fab-toggle {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  transition: transform 0.18s, box-shadow 0.18s;
+}
+.reader-fab-toggle:active { transform: scale(0.94); }
+.reader-fab-toggle .icon { width: 22px; height: 22px; }
+.reader-juz-chip {
+  position: relative;
+  isolation: isolate;
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.9em;
+  height: 1.9em;
+  margin-inline: 0.12em;
+  padding: 0 0.32em 0.08em;
+  color: var(--rd-accent);
+  font-family: var(--font-ar);
+  font-size: 0.84em;
+  font-weight: 700;
+  line-height: 1;
+  vertical-align: middle;
+}
+.reader-juz-chip::before,
+.reader-juz-chip::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  clip-path: var(--juz-shield);
+  pointer-events: none;
+}
+.reader-juz-chip::before { background: var(--rd-accent); }
+.reader-juz-chip::after {
+  inset: 1px;
+  background: color-mix(in srgb, var(--rd-bg) 95%, var(--rd-accent));
+}
+:root[data-numerals='latin'] .reader-juz-chip {
+  font-family: var(--font-ui);
+  font-size: 0.74em;
+  direction: ltr;
+}
+.reader-juz-fab {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  width: 56px;
+  min-height: 64px;
+  padding: 8px 5px 10px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--rd-accent);
+  box-shadow: none;
+  filter: drop-shadow(0 5px 8px color-mix(in srgb, var(--rd-text) 24%, transparent));
+  line-height: 1.05;
+  transition: transform 0.18s ease;
+}
+.reader-juz-fab::before,
+.reader-juz-fab::after {
+  content: '';
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  clip-path: var(--juz-shield);
+  pointer-events: none;
+}
+.reader-juz-fab::before { background: var(--rd-accent); }
+.reader-juz-fab::after {
+  inset: 2px;
+  background: color-mix(in srgb, var(--rd-bg) 95%, var(--rd-accent));
+}
+.reader-juz-fab > * { position: relative; z-index: 1; }
+.reader-juz-fab:active { transform: scale(0.94); }
+.reader-juz-fab small {
+  color: var(--rd-muted);
+  font-size: 0.57rem;
+  font-weight: 700;
+  opacity: 1;
+}
+.reader-juz-fab strong {
+  color: var(--rd-accent);
+  font-family: var(--font-ar);
+  font-size: 1.12rem;
+  font-weight: 700;
+}
+.reader-fab-panel {
+  width: min(340px, calc(100vw - 32px));
+  max-height: min(68dvh, 560px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 13px;
+  border: 1px solid var(--rd-line);
+  border-radius: 20px;
+  background: color-mix(in srgb, var(--rd-bg) 97%, transparent);
+  color: var(--rd-text);
+  box-shadow: 0 12px 38px color-mix(in srgb, #000 24%, transparent);
+  backdrop-filter: blur(18px);
+  animation: reader-fab-in 0.16s ease-out;
+}
+.reader-fab-panel[hidden] { display: none; }
+.reader-fab-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0 1px 8px;
+}
+.reader-fab-caption {
+  margin: 0 3px;
+  color: var(--rd-muted);
+  font-size: 0.75rem;
+  font-weight: 650;
+}
+.reader-fab-close {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--rd-line);
+  border-radius: 10px;
+  color: var(--rd-accent);
+  background: color-mix(in srgb, var(--rd-frame, var(--rd-accent)) 8%, var(--rd-bg));
+}
+.reader-fab-close .icon { width: 16px; height: 16px; }
+.reader-fab-panel .rd-tabs { margin: 0 0 10px; max-width: none; }
+.reader-fab-panel .rd-tabs button {
+  min-width: 0;
+  flex-direction: column;
+  gap: 2px;
+  padding: 5px 2px;
+  font-size: 0.68rem;
+}
+.reader-fab-panel .rd-tabs button .icon { width: 17px; height: 17px; }
+.reader-fab-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+}
+.reader-fab-action {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  min-height: 40px;
+  padding: 7px 9px;
+  border: 1px solid var(--rd-line);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--rd-text) 3%, transparent);
+  color: var(--rd-text);
+  text-align: start;
+  font: inherit;
+  font-size: 0.76rem;
+  line-height: 1.2;
+  text-decoration: none;
+}
+.reader-fab-action .icon {
+  flex: none;
+  width: 17px;
+  height: 17px;
+  color: var(--rd-accent);
+}
+.reader-fab-action span { overflow-wrap: anywhere; }
+.reader-fab-action.is-on,
+.reader-fab-action[aria-pressed='true'] {
+  border-color: var(--rd-accent);
+  background: color-mix(in srgb, var(--rd-accent) 11%, transparent);
+}
+body.reading-mode .reader-float { bottom: calc(var(--safe-b, 0px) + 14px); }
+.reader-float .reader-fab-panel {
+  max-height: min(68dvh, 520px);
+  overflow-y: auto;
+}
+@keyframes reader-fab-in {
+  from { opacity: 0; }
+}
+
+/* Tajwid annotations from the licensed Hafs dataset; mappings are validated per ayah. */
+.tajweed {
+  color: var(--tajweed-color, inherit);
+  cursor: help;
+  -webkit-tap-highlight-color: transparent;
+  text-decoration: underline dotted color-mix(in srgb, var(--tajweed-color, currentColor) 72%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.14em;
+  border-radius: 0.15em;
+  transition: background-color 0.15s ease;
+}
+.reader.tajweed-on .tajweed:active {
+  background: color-mix(in srgb, var(--tajweed-color, var(--rd-accent)) 18%, transparent);
+}
+.tajweed-ghunnah { --tajweed-color: #14845f; }
+.tajweed-idghaam_ghunnah { --tajweed-color: #2673bd; }
+.tajweed-idghaam_no_ghunnah { --tajweed-color: #8b55a1; }
+.tajweed-idghaam_mutajanisayn { --tajweed-color: #5b64af; }
+.tajweed-idghaam_mutaqaribayn { --tajweed-color: #3d55a4; }
+.tajweed-idghaam_shafawi { --tajweed-color: #168bb4; }
+.tajweed-ikhfa { --tajweed-color: #b77500; }
+.tajweed-ikhfa_shafawi { --tajweed-color: #b75e16; }
+.tajweed-iqlab { --tajweed-color: #087f8c; }
+.tajweed-madd_2 { --tajweed-color: #567d31; }
+.tajweed-madd_246 { --tajweed-color: #aa7310; }
+.tajweed-madd_6 { --tajweed-color: #375f9e; }
+.tajweed-madd_munfasil { --tajweed-color: #207b79; }
+.tajweed-madd_muttasil { --tajweed-color: #268255; }
+.tajweed-qalqalah { --tajweed-color: #bd4545; }
+.tajweed-hamzat_wasl { --tajweed-color: #617083; }
+.tajweed-lam_shamsiyyah { --tajweed-color: #ad514a; }
+.tajweed-silent { --tajweed-color: #767b83; }
+.reader[data-preset='dark'] .tajweed { --tajweed-color: #b8c8df; }
+.reader[data-preset='night'] .tajweed { --tajweed-color: #c6b98e; }
+.reader[data-preset='dark'] .tajweed-ghunnah { --tajweed-color: #48c79b; }
+.reader[data-preset='night'] .tajweed-ghunnah { --tajweed-color: #55c6a0; }
+.reader[data-preset='dark'] .tajweed-idghaam_ghunnah,
+.reader[data-preset='night'] .tajweed-idghaam_ghunnah { --tajweed-color: #6fb5ff; }
+.reader[data-preset='dark'] .tajweed-idghaam_no_ghunnah,
+.reader[data-preset='night'] .tajweed-idghaam_no_ghunnah { --tajweed-color: #d39bef; }
+.reader[data-preset='dark'] .tajweed-idghaam_mutajanisayn,
+.reader[data-preset='night'] .tajweed-idghaam_mutajanisayn { --tajweed-color: #a8b2ff; }
+.reader[data-preset='dark'] .tajweed-idghaam_mutaqaribayn,
+.reader[data-preset='night'] .tajweed-idghaam_mutaqaribayn { --tajweed-color: #8caeff; }
+.reader[data-preset='dark'] .tajweed-idghaam_shafawi,
+.reader[data-preset='night'] .tajweed-idghaam_shafawi { --tajweed-color: #67d4f4; }
+.reader[data-preset='dark'] .tajweed-ikhfa,
+.reader[data-preset='night'] .tajweed-ikhfa { --tajweed-color: #f0b84b; }
+.reader[data-preset='dark'] .tajweed-ikhfa_shafawi,
+.reader[data-preset='night'] .tajweed-ikhfa_shafawi { --tajweed-color: #f3a462; }
+.reader[data-preset='dark'] .tajweed-iqlab,
+.reader[data-preset='night'] .tajweed-iqlab { --tajweed-color: #55c2cb; }
+.reader[data-preset='dark'] .tajweed-madd_2,
+.reader[data-preset='night'] .tajweed-madd_2 { --tajweed-color: #a1ce78; }
+.reader[data-preset='dark'] .tajweed-madd_246,
+.reader[data-preset='night'] .tajweed-madd_246 { --tajweed-color: #f3c45e; }
+.reader[data-preset='dark'] .tajweed-madd_6,
+.reader[data-preset='night'] .tajweed-madd_6 { --tajweed-color: #91b6ff; }
+.reader[data-preset='dark'] .tajweed-madd_munfasil,
+.reader[data-preset='night'] .tajweed-madd_munfasil { --tajweed-color: #66d0c5; }
+.reader[data-preset='dark'] .tajweed-madd_muttasil,
+.reader[data-preset='night'] .tajweed-madd_muttasil { --tajweed-color: #71d39a; }
+.reader[data-preset='dark'] .tajweed-qalqalah,
+.reader[data-preset='night'] .tajweed-qalqalah { --tajweed-color: #ff8581; }
+.reader[data-preset='dark'] .tajweed-hamzat_wasl,
+.reader[data-preset='night'] .tajweed-hamzat_wasl { --tajweed-color: #aebbd0; }
+.reader[data-preset='dark'] .tajweed-lam_shamsiyyah,
+.reader[data-preset='night'] .tajweed-lam_shamsiyyah { --tajweed-color: #ff9b90; }
+.reader[data-preset='dark'] .tajweed-silent,
+.reader[data-preset='night'] .tajweed-silent { --tajweed-color: #b6b6bd; }
+body.reading-mode .reader-fab-panel .rd-tabs { display: flex; }
+.tajweed-guide {
+  display: grid;
+  gap: 8px;
+  margin-block: 14px;
+}
+.tajweed-guide-row {
+  display: grid;
+  grid-template-columns: 14px minmax(0, 1fr);
+  align-items: start;
+  gap: 10px;
+  padding: 10px 11px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.tajweed-guide-row p {
+  margin: 3px 0 0;
+  color: var(--muted);
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+.tajweed-swatch {
+  width: 11px;
+  height: 11px;
+  margin-top: 5px;
+  border-radius: 50%;
+  background: var(--tajweed-color);
+  outline: 2px solid color-mix(in srgb, var(--tajweed-color) 24%, transparent);
+  outline-offset: 2px;
+}
+@media (max-width: 420px) {
+  .reader-float { right: 10px; bottom: calc(var(--nav-h, 0px) + var(--safe-b, 0px) + 10px); }
+  .reader[data-fab-side='left'] .reader-float { left: 10px; }
+  .reader-fab-panel { padding: 10px; }
+  .reader-fab-action { padding-inline: 7px; font-size: 0.72rem; }
+}
+
+/* Ayah study sheet: keep the reading actions close, and expand tafsir/notes only when needed. */
+.ayah-sheet-action-label {
+  margin: 14px 2px 0;
+  color: var(--muted);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.ayah-sheet-actions {
+  margin-top: 8px;
+}
+.ayah-sheet-actions [aria-expanded='true'] {
+  border-color: color-mix(in srgb, var(--accent) 42%, var(--border-soft));
+  color: var(--accent-ink, var(--accent));
+  background: color-mix(in srgb, var(--accent) 9%, var(--surface));
+}
+.ayah-sheet-category {
+  margin-top: 14px;
+}
+.ayah-sheet-tafsir {
+  margin: 12px 0 14px;
+  padding: 14px;
+  border: 1px solid var(--border-soft);
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--surface-2) 70%, var(--surface));
+}
+.ayah-sheet-tafsir[hidden] {
+  display: none;
+}
+.ayah-sheet-tafsir-source {
+  display: grid;
+  gap: 4px;
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border-soft);
+  color: var(--muted);
+  font-size: 0.76rem;
+  line-height: 1.45;
+}
+.ayah-sheet-tafsir-source strong {
+  color: var(--accent-ink, var(--accent));
+  font-size: 0.8rem;
+}
+.ayah-sheet-tafsir-copy {
+  font-size: 0.91rem;
+  line-height: 1.72;
+}
+.ayah-sheet-full-tafsir {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  width: fit-content;
+  margin-top: 12px;
+  text-decoration: none;
+}
+.ayah-sheet-notes {
+  margin-top: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border-soft);
+  border-radius: 17px;
+  background: color-mix(in srgb, var(--surface-2) 55%, var(--surface));
+}
+.ayah-sheet-notes > summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 50px;
+  padding: 10px 13px;
+  list-style: none;
+  cursor: pointer;
+  font-size: 0.86rem;
+  font-weight: 750;
+}
+.ayah-sheet-notes > summary::-webkit-details-marker {
+  display: none;
+}
+.ayah-sheet-notes > summary > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.ayah-sheet-notes > summary > span .icon {
+  width: 18px;
+  height: 18px;
+  color: var(--accent-ink, var(--accent));
+}
+.ayah-sheet-notes > summary > small {
+  margin-inline-start: auto;
+  color: var(--muted);
+  font-size: 0.68rem;
+  font-weight: 550;
+  text-align: end;
+}
+.ayah-sheet-notes > summary::after {
+  content: '+';
+  color: var(--muted);
+  font-size: 1.1rem;
+  line-height: 1;
+}
+.ayah-sheet-notes[open] > summary::after {
+  content: '−';
+}
+.ayah-sheet-note-body {
+  padding: 0 13px 13px;
+}
+.ayah-sheet-note-body .field {
+  margin-bottom: 0;
+}
+.ayah-sheet-note-body textarea {
+  width: 100%;
+}

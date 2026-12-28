@@ -1,0 +1,221 @@
+/* QuranKu design tokens. Shared by the PWA and the Capacitor Android shell. */
+:root {
+  color-scheme: light;
+
+  /* Brand colors */
+  --emerald: #0f6b4f;
+  --forest: #0b3d2e;
+  --gold: #b8923a;
+  --ivory: #f7f3e8;
+
+  /* Semantic color roles — components should use these rather than page-specific hex values. */
+  --bg: #f7f3e8;
+  --surface: #fffdf8;
+  --surface-2: #f0eadb;
+  --text: #1b2a23;
+  --muted: #5b695f;
+  --primary: #0f6b4f;
+  --primary-ink: #ffffff;
+  --accent: #b8923a;
+  --accent-ink: #725710;
+  --holiday-ink: #c92b38;
+  --leave-ink: #a55012;
+  --border: #e5ddc8;
+  --danger: #b3261e;
+  --success: #246b48;
+  --warning: #8a5b11;
+  --hero-1: #0b3d2e;
+  --hero-2: #0f6b4f;
+  --hero-ink: #fbf7ec;
+
+  /* Spacing scale (4 px base) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+
+  /* Type */
+  --font-ui: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'Helvetica Neue', Arial, sans-serif;
+  --font-ar: 'Scheherazade New', 'Amiri Quran', 'Noto Naskh Arabic', 'Traditional Arabic', 'Geeza Pro', 'Times New Roman', serif;
+  --text-xs: 0.72rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --line-height-body: 1.55;
+  --line-height-tight: 1.25;
+
+  /* Surfaces, controls, layout, and motion */
+  --shadow: 0 1px 2px rgba(20, 40, 30, 0.05), 0 8px 24px rgba(20, 40, 30, 0.07);
+  --shadow-raised: 0 8px 24px rgba(20, 40, 30, 0.16);
+  --radius: 18px;
+  --radius-sm: 12px;
+  --radius-pill: 999px;
+  --radius-card: 22px;
+  --radius-control: 14px;
+  --control-height: 44px;
+  --page-max: 760px;
+  --surface-raised: var(--surface);
+  --surface-tint: color-mix(in srgb, var(--surface) 88%, var(--primary));
+  --border-soft: color-mix(in srgb, var(--border) 70%, transparent);
+  --border-strong: color-mix(in srgb, var(--border) 65%, var(--text));
+  --shadow-card: 0 1px 2px rgba(20, 40, 30, 0.035), 0 10px 28px rgba(20, 40, 30, 0.055);
+  --shadow-floating: 0 12px 34px rgba(20, 40, 30, 0.16), 0 2px 8px rgba(20, 40, 30, 0.07);
+  --ease-standard: cubic-bezier(0.2, 0.7, 0.25, 1);
+  --bar-nav: 64px;
+  --nav-h: 78px;
+  --player-h: 0px;
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-t: env(safe-area-inset-top, 0px);
+  --motion-fast: 120ms;
+  --motion-normal: 220ms;
+  --focus-ring: 0 0 0 3px color-mix(in srgb, var(--accent) 38%, transparent);
+  --ornament: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23c9a961' stroke-opacity='.16' stroke-width='1'%3E%3Crect x='22' y='22' width='28' height='28'/%3E%3Crect x='22' y='22' width='28' height='28' transform='rotate(45 36 36)'/%3E%3Cpath d='M0 36h16M56 36h16M36 0v16M36 56v16'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+:root[data-arabic-font='amiri'] {
+  --font-ar: 'Amiri Quran', 'Scheherazade New', 'Noto Naskh Arabic', 'Traditional Arabic', 'Geeza Pro', serif;
+}
+
+:root[data-arabic-font='scheherazade'] {
+  --font-ar: 'Scheherazade New', 'Amiri Quran', 'Noto Naskh Arabic', 'Traditional Arabic', 'Geeza Pro', serif;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0a0f0d;
+  --surface: #111a16;
+  --surface-2: #17241e;
+  --text: #f1ece0;
+  --muted: #9aa79f;
+  --primary: #37a882;
+  --primary-ink: #06120d;
+  --accent: #c9a961;
+  --accent-ink: #c9a961;
+  --holiday-ink: #ff9aa1;
+  --leave-ink: #ffbf7a;
+  --border: #213329;
+  --danger: #f2877f;
+  --success: #78c79b;
+  --warning: #e5bf72;
+  --hero-1: #0b1f18;
+  --hero-2: #0f3a2c;
+  --hero-ink: #f1ece0;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.35);
+  --shadow-raised: 0 10px 28px rgba(0, 0, 0, 0.52);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.18), 0 10px 28px rgba(0, 0, 0, 0.2);
+  --shadow-floating: 0 12px 34px rgba(0, 0, 0, 0.48), 0 2px 8px rgba(0, 0, 0, 0.26);
+}
+
+:root[data-theme='ramadan'] {
+  color-scheme: dark;
+  --bg: #091914;
+  --surface: #10251f;
+  --surface-2: #16342a;
+  --text: #f4efdf;
+  --muted: #aec0b4;
+  --primary: #72cda3;
+  --primary-ink: #08261d;
+  --accent: #edca73;
+  --accent-ink: #edca73;
+  --holiday-ink: #ff9aa1;
+  --leave-ink: #ffbf7a;
+  --gold: #edca73;
+  --border: #2b5141;
+  --danger: #fa8f84;
+  --success: #73d7a2;
+  --warning: #efcc76;
+  --hero-1: #071f1a;
+  --hero-2: #14513d;
+  --hero-ink: #fff8e8;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.35);
+  --shadow-raised: 0 10px 28px rgba(0, 0, 0, 0.52);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.18), 0 10px 28px rgba(0, 0, 0, 0.2);
+  --shadow-floating: 0 12px 34px rgba(0, 0, 0, 0.48), 0 2px 8px rgba(0, 0, 0, 0.26);
+}
+
+/* Soft Tactile (Neumorphism Modern) — siang: kertas sage, malam: sage gelap.
+   Sumber cahaya ganda: --neu-light dari kiri-atas, --neu-dark dari kanan-bawah.
+   Semua komponen tetap memakai token lama (--bg, --surface, --shadow, ...) sehingga tema ini
+   tidak mengubah tata letak, hanya warna dan bayangan. */
+:root[data-theme='tactile'] {
+  color-scheme: light;
+  --bg: #e8ede5;
+  --surface: #eef2ea;
+  --surface-2: #e0e5d8;
+  --text: #202820;
+  --muted: #515c50;
+  --primary: #1f6b4f;
+  --primary-ink: #ffffff;
+  --accent: #a8863f;
+  --accent-ink: #6d5420;
+  --holiday-ink: #b3261e;
+  --leave-ink: #8a5b11;
+  --border: #d5dcd2;
+  --danger: #a52a20;
+  --success: #1f6b4f;
+  --warning: #7a5410;
+  --hero-1: #17402f;
+  --hero-2: #22694e;
+  --hero-ink: #f6faf3;
+  --neu-dark: #c2cdc5;
+  --neu-light: #ffffff;
+  /* Border halus: cahaya putih transparan agar batas tombol tetap tegas (spek Soft Tactile). */
+  --neu-edge: rgba(255, 255, 255, 0.55);
+  --neu-shadow: 6px 6px 14px var(--neu-dark), -6px -6px 14px var(--neu-light);
+  --neu-shadow-sm: 3px 3px 8px var(--neu-dark), -3px -3px 8px var(--neu-light);
+  --neu-inset: inset 4px 4px 9px var(--neu-dark), inset -4px -4px 9px var(--neu-light);
+  --neu-inset-sm: inset 2px 2px 5px var(--neu-dark), inset -2px -2px 5px var(--neu-light);
+  --accent-green: #2b8160;
+  --accent-green-dark: #1a5740;
+  --key-shadow: 0 5px 0 var(--accent-green-dark);
+  --key-shadow-active: 0 1px 0 var(--accent-green-dark);
+  --key-lift: 4px;
+  --shadow: var(--neu-shadow-sm);
+  --shadow-card: var(--neu-shadow);
+  --shadow-raised: 8px 8px 20px var(--neu-dark), -8px -8px 20px var(--neu-light);
+  --shadow-floating: 10px 12px 28px var(--neu-dark), -8px -8px 22px var(--neu-light);
+}
+
+:root[data-theme='tactile-night'] {
+  color-scheme: dark;
+  --bg: #171d1a;
+  --surface: #1f2723;
+  --surface-2: #141a17;
+  --text: #e7ede7;
+  --muted: #a3b0a5;
+  --primary: #48a97f;
+  --primary-ink: #06201a;
+  --accent: #c9a961;
+  --accent-ink: #e8d3a0;
+  --holiday-ink: #ff9aa1;
+  --leave-ink: #ffbf7a;
+  --border: #2b342f;
+  --danger: #f2877f;
+  --success: #78c79b;
+  --warning: #e5bf72;
+  --hero-1: #10201a;
+  --hero-2: #1c4e3b;
+  --hero-ink: #eef4ee;
+  --neu-dark: #0d1311;
+  --neu-light: #2b3530;
+  --neu-edge: rgba(255, 255, 255, 0.1);
+  --neu-shadow: 6px 6px 14px var(--neu-dark), -6px -6px 14px var(--neu-light);
+  --neu-shadow-sm: 3px 3px 8px var(--neu-dark), -3px -3px 8px var(--neu-light);
+  --neu-inset: inset 4px 4px 9px var(--neu-dark), inset -4px -4px 9px var(--neu-light);
+  --neu-inset-sm: inset 2px 2px 5px var(--neu-dark), inset -2px -2px 5px var(--neu-light);
+  --accent-green: #3aa87d;
+  --accent-green-dark: #0f3b2c;
+  --key-shadow: 0 5px 0 var(--accent-green-dark);
+  --key-shadow-active: 0 1px 0 var(--accent-green-dark);
+  --key-lift: 4px;
+  --shadow: var(--neu-shadow-sm);
+  --shadow-card: var(--neu-shadow);
+  --shadow-raised: 8px 8px 20px var(--neu-dark), -8px -8px 20px var(--neu-light);
+  --shadow-floating: 10px 12px 28px var(--neu-dark), -8px -8px 22px var(--neu-light);
+}

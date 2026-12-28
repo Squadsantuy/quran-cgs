@@ -1,0 +1,60 @@
+{
+  "name": "quranku",
+  "private": true,
+  "version": "1.4.92",
+  "description": "QuranKu — Al-Qur'an digital (PWA + Capacitor Android)",
+  "license": "MIT",
+  "author": "WNR Code (https://github.com/wnr-code)",
+  "homepage": "https://quran.cgs.my.id",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wnr-code/quran-cgs.git"
+  },
+  "type": "module",
+  "scripts": {
+    "predev": "node scripts/gen-local.mjs",
+    "dev": "vite --host 0.0.0.0",
+    "prebuild": "node scripts/gen-local.mjs",
+    "pretest": "node scripts/gen-local.mjs",
+    "gen:local": "node scripts/gen-local.mjs",
+    "gen:tajweed": "node scripts/gen-tajweed-spans.mjs",
+    "build": "vite build",
+    "preview": "vite preview --host 0.0.0.0",
+    "test": "node --test tests/unit.test.mjs tests/d1.test.mjs tests/infaq.test.mjs tests/adzan.test.mjs tests/calendar.test.mjs tests/location.test.mjs tests/inbox.test.mjs tests/cgs.test.mjs tests/report.test.mjs",
+    "gen:meta": "node scripts/gen-meta.mjs",
+    "cap:sync": "npm run build && cap sync android",
+    "cap:open": "cap open android",
+    "gen:icons": "node scripts/gen-icons.mjs",
+    "gen:og": "node scripts/gen-og.mjs",
+    "gen:shots": "node scripts/gen-play-screenshots.mjs",
+    "cert:fp": "node scripts/cert-fingerprint.mjs",
+    "check:deploy": "node scripts/check-deploy.mjs",
+    "gen:shots:app": "node scripts/gen-play-shots-app.mjs"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.6.2",
+    "jsqr": "^1.4.0",
+    "opentype.js": "^2.0.0",
+    "puppeteer-core": "^25.18.1",
+    "quran-json": "^3.1.2",
+    "quran-meta": "^7.0.0",
+    "sharp": "^0.35.5",
+    "vite": "^6.4.6"
+  },
+  "dependencies": {
+    "qrcode-generator": "^2.0.4",
+    "@capacitor/android": "^8.6.2",
+    "@capacitor/app": "^8.1.2",
+    "@capacitor/browser": "^8.0.5",
+    "@capacitor/core": "^8.6.2",
+    "@capacitor/filesystem": "^8.1.5",
+    "@capacitor/geolocation": "^8.2.4",
+    "@capacitor/local-notifications": "^8.3.1",
+    "@capacitor/share": "^8.0.3",
+    "@capacitor/splash-screen": "^8.0.2",
+    "@capacitor/status-bar": "^8.0.4",
+    "@fontsource/amiri-quran": "^5.3.0",
+    "@fontsource/scheherazade-new": "^5.3.0",
+    "adhan": "^4.4.6"
+  }
+}
