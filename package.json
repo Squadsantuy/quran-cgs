@@ -4,11 +4,11 @@
   "version": "1.4.92",
   "description": "QuranKu — Al-Qur'an digital (PWA + Capacitor Android)",
   "license": "MIT",
-  "author": "WNR Code (https://github.com/wnr-code)",
-  "homepage": "https://quran.cgs.my.id",
+  "author": "Squad Santuy (https://github.com/squadsantuy)",
+  "homepage": "https://quranku.sambong.id",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/wnr-code/quran-cgs.git"
+    "url": "git+https://github.com/squadsantuy/quran-cgs.git"
   },
   "type": "module",
   "scripts": {
