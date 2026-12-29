@@ -1,12 +1,12 @@
 // Infaq pengembang: formulir nominal + pesan di halaman ini, lalu pembayaran QRIS lewat CGS Pay
-// dengan fallback otomatis ke Trakteer (@coinmega) bila CGS Pay tidak tersedia[span_0](start_span)[span_0](end_span)[span_1](start_span)[span_1](end_span).
+// dengan fallback otomatis ke Trakteer (@oin_zumar) bila CGS Pay tidak tersedia[span_0](start_span)[span_0](end_span)[span_1](start_span)[span_1](end_span).
 //
 // Alur CGS: server aplikasi membuat pembayaran di CGS (/api/cgs/infaq/create) → browser/app membuka
 // `checkout_url` sebagai HALAMAN PENUH (bukan iframe; CGS menolak dibingkai) → status PAID hanya
 // ditetapkan callback bertanda tangan CGS ke /api/cgs/webhook → halaman ini menanyakan status ke
 // server sendiri (/api/cgs/infaq/status)[span_2](start_span)[span_2](end_span)[span_3](start_span)[span_3](end_span).
 // Alur fallback Trakteer: bila /api/cgs/methods kosong/tidak tersedia, tombol Infaq membuka
-// `https://trakteer.id/coin_mega/tip` (tab baru / Custom Tab), sedangkan pencatatan
+// `https://trakteer.id/coin_zumar/tip` (tab baru / Custom Tab), sedangkan pencatatan
 // masuk ke D1 & Papan Kebaikan lewat /api/trakteer-webhook atau sinkronisasi Public API[span_4](start_span)[span_4](end_span)[span_5](start_span)[span_5](end_span).
 import { pageHeader, skeleton } from '../components/page-layout.js'
 import { icon } from '../components/icons.js'
@@ -19,15 +19,15 @@ import { formatDateTime } from '../utils/format.js'
 import { notifyInfaqPaid, preparePaidNotification } from '../services/payment-notify.js'
 import { Capacitor } from '@capacitor/core'
 
-export const MIN_AMOUNT = 1000
+export const MIN_AMOUNT = 5000
 export const MAX_AMOUNT = 10000000
 export const INFAQ_PRESETS = [5000, 10000, 25000, 50000]
 /** Upaya yang masih mungkin dibayar; di luar ini bentuk lama diabaikan. */
 const PENDING_TTL = 30 * 60 * 1000
 const PENDING_KEY = 'quranku:cgs-pending'
 
-const TRAKTEER_USERNAME = 'coin_mega'
-const TRAKTEER_UNIT_PRICE = 1000
+const TRAKTEER_USERNAME = 'coin_zumar'
+const TRAKTEER_UNIT_PRICE = 5000
 const trakteerUrl = (amount) => {
   const qty = Math.max(1, Math.round(Number(amount || TRAKTEER_UNIT_PRICE) / TRAKTEER_UNIT_PRICE))
   return `https://trakteer.id/${encodeURIComponent(TRAKTEER_USERNAME)}/tip?quantity=${qty}`
