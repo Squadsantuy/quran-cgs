@@ -31,9 +31,9 @@ const SHORTCUTS = [
 ]
 
 const CIGATAS_MOTTOS = [
-  'Hayu ngaji unggal poé.',
-  'Saeutik-saeutik, nu penting istiqamah.',
-  'Ngaji ayeuna, haté leuwih caang.'
+  'Ayo Ngaji.',
+  'Sedikit-sedikit, yang penting istiqamah.',
+  'Ngaji sekarang, Qolbu tenang.'
 ]
 
 export default async function home(root) {
@@ -78,8 +78,8 @@ export default async function home(root) {
 
     <footer class="cigatas-signature" aria-label="Ajakan mengaji dari Cigatas">
       <a class="cigatas-signature-link" href="/tentang">
-        <span class="sr-only">Buka halaman Tentang Cigatas: </span><span class="cigatas-signature-hashtag">#TongEureunNgaji</span>
-        <span class="cigatas-signature-motto" data-cigatas-motto aria-hidden="true">Hayu ngaji unggal poé.</span>
+        <span class="sr-only">Buka halaman Tentang Cigatas: </span><span class="cigatas-signature-hashtag">#Jangan Berhenti ibadah</span>
+        <span class="cigatas-signature-motto" data-cigatas-motto aria-hidden="true">Ayo ngaji walau satu ayat.</span>
       </a>
     </footer>
   </div>`
