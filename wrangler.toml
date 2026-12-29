@@ -45,8 +45,8 @@ binding = "ASSETS"
 # Opsional: CGS_DIAG_TOKEN      = token untuk /api/cgs/diag (bila kosong, TRAKTEER_WEBHOOK_TOKEN dipakai).
 # Dua nilai di bawah hanya dipakai jalur lama/rollback (Trakteer) dan tidak dibutuhkan selama CGS aktif.
 [vars]
-INFAQ_USERNAME = "lanteraku"
-INFAQ_UNIT_PRICE = "1000"
+INFAQ_USERNAME = "coin_zumar"
+INFAQ_UNIT_PRICE = "5000"
 
 # Tiap menit: push pengingat adzan yang jatuh tempo; tiap 15 menit: sinkronisasi riwayat infaq lama (Trakteer,
 # otomatis berhenti bila CGS_APP_API_KEY terpasang).
