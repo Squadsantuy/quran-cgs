@@ -46,8 +46,8 @@ export default function about(root) {
 
     <section class="card about-identity-card">
       <figure>
-        <img src="/cigatas-identity.png" width="1536" height="1024" loading="lazy" decoding="async" alt="Cigatas — #TongEureunNgaji" />
-        <figcaption>Cigatas · #TongEureunNgaji</figcaption>
+        <img src="/cigatas-identity.png" width="1536" height="1024" loading="lazy" decoding="async" alt="Cigatas — #Jangan Berhenti Ibadah" />
+        <figcaption>Cigatas · #Jangan Berhenti Ibadah</figcaption>
       </figure>
     </section>
   </div>`
